@@ -23,8 +23,8 @@ function AppContent() {
   // Login aur Signup page par Header/Sidebar hide honge
   const hideLayout =
     location.pathname === "/" ||
-    location.pathname === "/login" ||
     location.pathname === "/signup" ||
+    location.pathname === "/login" ||
     location.pathname === "/ChatAgent";
 
   return (
@@ -38,7 +38,7 @@ function AppContent() {
 
       <div className={`content ${!hideLayout && isOpen ? "shrink" : ""}`}>
         <Routes>
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={<SignUp />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/ProfileUser" element={<ProfileUser />} />
