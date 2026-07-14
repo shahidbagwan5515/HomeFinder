@@ -54,8 +54,14 @@ function DetailsPro() {
               xs: "column",
               md: "row",
             },
-            gap: 2,
-            p: 2,
+            gap: {
+              xs: 2,
+              md: 2,
+            },
+            p: {
+              xs: 1,
+              sm: 2,
+            },
           }}
         >
           {/* Property Image */}
@@ -69,7 +75,8 @@ function DetailsPro() {
                 md: "65%",
               },
               height: {
-                xs: 250,
+                xs: 220,
+                sm: 300,
                 md: 500,
               },
               objectFit: "cover",
@@ -88,7 +95,8 @@ function DetailsPro() {
                 md: "35%",
               },
               height: {
-                xs: 300,
+                xs: 250,
+                sm: 350,
                 md: 500,
               },
               border: "1px solid #ddd",
@@ -102,6 +110,7 @@ function DetailsPro() {
           sx={{
             p: {
               xs: 2,
+              sm: 3,
               md: 5,
             },
           }}
@@ -111,27 +120,55 @@ function DetailsPro() {
             fontWeight={800}
             sx={{
               fontSize: {
-                xs: 28,
-                md: 42,
+                xs: 22, // mobile
+                sm: 32,
+                md: 42, // desktop
               },
+              lineHeight: 1.2,
               color: "#111827",
+              wordBreak: "break-word",
             }}
           >
             {property.title}
           </Typography>
 
           <Typography
-            mt={2}
+            mt={{ xs: 1.5, md: 2 }}
             color="text.secondary"
             display="flex"
             alignItems="center"
             gap={1}
+            sx={{
+              fontSize: {
+                xs: 14,
+                sm: 16,
+              },
+              flexWrap: "wrap",
+            }}
           >
-            <LocationOn color="primary" />
+            <LocationOn
+              color="primary"
+              sx={{
+                fontSize: {
+                  xs: 20,
+                  sm: 24,
+                },
+              }}
+            />
             {property.area}, {property.city}
           </Typography>
 
-          <Typography mt={1} fontWeight={600}>
+          <Typography
+            mt={1}
+            fontWeight={600}
+            sx={{
+              fontSize: {
+                xs: 14,
+                sm: 16,
+              },
+              lineHeight: 1.6,
+            }}
+          >
             {property.bedrooms} BHK | {property.bathrooms} Bathrooms |{" "}
             {property.sqft} sqft
           </Typography>
@@ -148,7 +185,7 @@ function DetailsPro() {
           }}
         >
           {/* Feature Cards */}
-          <Grid container spacing={3}>
+          <Grid container spacing={{ xs: 2, sm: 3 }}>
             {[
               {
                 icon: <Bed fontSize="large" />,
@@ -169,7 +206,10 @@ function DetailsPro() {
               <Grid item xs={12} sm={4} key={index}>
                 <Paper
                   sx={{
-                    p: 3,
+                    p: {
+                      xs: 2,
+                      sm: 3,
+                    },
                     borderRadius: 4,
                     textAlign: "center",
                     border: "1px solid #e5e7eb",
@@ -183,8 +223,14 @@ function DetailsPro() {
                 >
                   <Box
                     sx={{
-                      width: 55,
-                      height: 55,
+                      width: {
+                        xs: 45,
+                        sm: 55,
+                      },
+                      height: {
+                        xs: 45,
+                        sm: 55,
+                      },
                       mx: "auto",
                       mb: 1,
                       borderRadius: "50%",
@@ -193,14 +239,40 @@ function DetailsPro() {
                       justifyContent: "center",
                       bgcolor: "#eff6ff",
                       color: "#2563eb",
+
+                      "& svg": {
+                        fontSize: {
+                          xs: 28,
+                          sm: 36,
+                        },
+                      },
                     }}
                   >
                     {item.icon}
                   </Box>
 
-                  <Typography fontWeight={700}>{item.title}</Typography>
+                  <Typography
+                    fontWeight={700}
+                    sx={{
+                      fontSize: {
+                        xs: 14,
+                        sm: 16,
+                      },
+                    }}
+                  >
+                    {item.title}
+                  </Typography>
 
-                  <Typography mt={1} fontSize={18} fontWeight={600}>
+                  <Typography
+                    mt={1}
+                    fontWeight={600}
+                    sx={{
+                      fontSize: {
+                        xs: 16,
+                        sm: 18,
+                      },
+                    }}
+                  >
                     {item.value}
                   </Typography>
                 </Paper>
@@ -212,39 +284,79 @@ function DetailsPro() {
           <Paper
             sx={{
               mt: 4,
-              p: 4,
+              p: {
+                xs: 2,
+                sm: 3,
+                md: 4,
+              },
               borderRadius: 4,
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
               textAlign: "center",
+
+              flexDirection: {
+                xs: "column", // mobile
+                sm: "row", // tablet + desktop
+              },
+
+              gap: {
+                xs: 2,
+                sm: 0,
+              },
             }}
           >
             <Box sx={{ textAlign: "center" }}>
-              <Typography variant="h6">
-                {/* <HomeWork color="primary" fontSize="large" /> */}
+              <Typography
+                variant="h6"
+                sx={{
+                  fontSize: {
+                    xs: "15px",
+                    sm: "18px",
+                  },
+                }}
+              >
                 Property Type :{" "}
                 <span style={{ color: "#1976D2", fontWeight: "800" }}>
-                  {" "}
                   {property.type.toUpperCase()}
                 </span>
               </Typography>
             </Box>
 
-            <Box>
-              <Typography variant="h3" fontWeight={700} mt={2} color="primary">
+            <Box sx={{ textAlign: "center" }}>
+              <Typography
+                variant="h3"
+                fontWeight={700}
+                mt={{ xs: 0, sm: 2 }}
+                color="primary"
+                sx={{
+                  fontSize: {
+                    xs: "24px",
+                    sm: "30px",
+                    md: "36px",
+                    lg: "42px",
+                  },
+                }}
+              >
                 ₹ {property.price}
               </Typography>
+
               <Button
                 variant="contained"
                 size="large"
                 sx={{
-                  mt: 3,
-                  px: 5,
-                  py: 1.5,
+                  mt: 2,
+                  px: {
+                    xs: 3,
+                    sm: 5,
+                  },
+                  py: 1.2,
                   borderRadius: 3,
                   fontWeight: 700,
-                  fontSize: 16,
+                  fontSize: {
+                    xs: 14,
+                    sm: 16,
+                  },
                   textTransform: "none",
                   bgcolor: "#2563eb",
                   "&:hover": {
