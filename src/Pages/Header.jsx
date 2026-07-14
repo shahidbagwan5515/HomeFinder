@@ -19,7 +19,7 @@ function Header({ isOpen, setIsOpen }) {
           />
         </div>
 
-        <Box className="LogoName">
+        <Box className="LogoName" component={Link} to="/home">
           {" "}
           <HomeWorkIcon /> HomeFinder
         </Box>

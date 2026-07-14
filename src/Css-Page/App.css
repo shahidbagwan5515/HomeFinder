@@ -150,6 +150,7 @@
   color: #125aa0;
   gap: 6px;
   font-weight: 800;
+  text-decoration: none;
 }
 
 .search-box {
