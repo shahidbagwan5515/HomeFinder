@@ -12,7 +12,7 @@ function SignUp() {
 
   const onSubmit = (formData) => {
     console.log("SignUp Submitted formData ", formData);
-    navigate("/Login");
+    navigate("/login");
   };
 
   const { fromData, handleChange, handleSubmit } = useForm(

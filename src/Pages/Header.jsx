@@ -7,6 +7,7 @@ import Button from "@mui/material/Button";
 import MenuOpenIcon from "@mui/icons-material/MenuOpen";
 import SearchIcon from "@mui/icons-material/Search";
 import { Box } from "@mui/material";
+import HomeWorkIcon from "@mui/icons-material/HomeWork";
 function Header({ isOpen, setIsOpen }) {
   return (
     <header className="header">
@@ -18,7 +19,10 @@ function Header({ isOpen, setIsOpen }) {
           />
         </div>
 
-        <h2>🏠 HomeFinder</h2>
+        <Box className="LogoName">
+          {" "}
+          <HomeWorkIcon /> HomeFinder
+        </Box>
       </div>
 
       <nav className="nav-links">
