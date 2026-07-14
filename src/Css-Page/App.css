@@ -275,7 +275,7 @@
   left: -280px;
   width: 280px;
   height: 100vh;
-  background: #1e293b;
+  background: #1e4164;
   transition: 0.4s;
   z-index: 1000;
   box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2);
@@ -550,27 +550,42 @@
     font-size: 24px;
   }
 
-
   /* Header */
   .header {
-    height: auto;
-    min-height: 70px;
-    padding: 10px 15px;
-    flex-wrap: wrap;
-    gap: 15px;
+    height: 70px;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .logo {
     width: 100%;
-    gap: 250px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
   }
 
+  .LogoName h2,
   .logo h2 {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .bars {
     display: block;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .authar-box {
+    display: none;
   }
 
   .menu-btn {
@@ -684,12 +699,14 @@
 /* Small Mobile */
 @media (max-width: 480px) {
 
-  .logo h2 {
-    font-size: 18px;
-  }
 
   .header {
-    padding: 10px;
+    padding: 0 12px;
+  }
+
+  .LogoName h2,
+  .logo h2 {
+    font-size: 18px;
   }
 
   .login-card {
