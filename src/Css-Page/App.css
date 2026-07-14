@@ -1,0 +1,699 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ====================== +++ ===================== */
+/* Login & SignUp page css */
+
+.login-container {
+  width: 100%;
+  height: 100vh;
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("../assets/Building.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-card {
+  width: 400px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 10px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.login-card p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #1d4ed8;
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.signup-link p {
+  color: #666;
+  font-size: 14px;
+}
+
+.signup-link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.signup-link a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* ====================== +++ ===================== */
+
+/* Header Section css */
+
+.header {
+  width: 100%;
+  height: 75px;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 70px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  width: 30%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 70px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+}
+
+.header-search {
+  width: 250px;
+}
+
+.search-btn-header {
+  height: 40px;
+  margin-left: -2px;
+  /* Button ko TextField se chipkane ke liye */
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-top-right-radius: 14px !important;
+  border-bottom-right-radius: 14px !important;
+}
+
+.bars {
+  display: none;
+}
+
+.menu-btn {
+  margin-left: 0;
+  align-items: center;
+  color: #2563eb;
+  cursor: pointer;
+
+}
+
+.logo h2 {
+  color: #2563eb;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #444;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #2563eb;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.login-btn,
+.signup-btn {
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-btn {
+  color: #ffffff;
+  border: 2px solid #2563eb;
+}
+
+.login-btn:hover {
+  background: #ffff;
+  color: #2563eb;
+}
+
+/* .signup-btn {
+  background: #2563eb;
+  color: #fff;
+}
+
+.signup-btn:hover {
+  background: #1d4ed8;
+} */
+
+.authar-box {
+  width: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  font-weight: 900;
+}
+
+
+.avatar-icon {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* ====================== +++ ===================== */
+/* Sidbar Section css */
+
+.content {
+  margin-left: 0;
+  width: 100%;
+  transition: 0.4s ease;
+}
+
+.content.shrink {
+  margin-left: 280px;
+  width: calc(100% - 280px);
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100vh;
+  background: #1e293b;
+  transition: 0.4s;
+  z-index: 1000;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-top h2 {
+  color: white;
+  font-size: 24px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 20px 0;
+  flex: 1;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 16px 25px;
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.sidebar ul li a:hover {
+  background: #2563eb;
+  padding-left: 35px;
+}
+
+.sidebar ul li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.sidebar-user .MuiAvatar-root {
+  width: 45px;
+  height: 45px;
+}
+
+.sidebar-user .MuiTypography-root {
+  color: white;
+  text-decoration: none;
+}
+
+.userName {
+  text-decoration: none;
+  color: #125aa0;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ====================== +++ ===================== */
+/* Home page css section */
+.home-top-section {
+  border: 1px solid gray;
+  width: 100%;
+  height: auto;
+  padding: 8px 5px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.Section-chouse {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.Section-chouse span {
+  color: #777;
+  font-size: 18px;
+  font-weight: 600;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.Section-chouse .active-text {
+  color: #1976d2;
+}
+
+.home-top-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ============ */
+
+.page {
+  padding: 20px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+}
+
+/* BUY RENT TOGGLE */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.toggle .active {
+  color: #1976d2;
+}
+
+/* SEARCH BUTTON */
+.search-btn {
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 230px;
+  height: 53px;
+}
+
+.city-input {
+  width: 40%;
+}
+
+.area-input {
+  width: 12%
+}
+
+.max-input {
+  width: 9%;
+
+}
+
+.min-input {
+  width: 9%;
+}
+
+.search-btn:hover {
+  background: #125aa0;
+}
+
+/* RESULTS */
+.results {
+  margin-top: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+/* PROPERTY CARD */
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h4 {
+  margin: 5px 0;
+}
+
+.card .rent {
+  color: green;
+  font-weight: bold;
+}
+
+.card .buy {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+.empty {
+  margin-top: 20px;
+  color: gray;
+}
+
+/* ================= +++ ==================== */
+/* Rent Home Page Section CSS  */
+.BuyHome-section {
+  width: 100%;
+  min-height: 90vh;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.2s;
+}
+
+/* ================= +++ ==================== */
+/* Rent Home Page Section CSS  */
+.RentHome-section {
+  width: 100%;
+  min-height: 90vh;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.2s;
+}
+
+
+/* ================= MOBILE VIEW ================= */
+
+
+
+@media (max-width: 768px) {
+
+  /* Login / Signup */
+  .login-card {
+    width: 90%;
+    padding: 25px;
+  }
+
+  .login-card h2 {
+    font-size: 24px;
+  }
+
+
+  /* Header */
+  .header {
+    height: auto;
+    min-height: 70px;
+    padding: 10px 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .logo {
+    width: 100%;
+    gap: 250px;
+  }
+
+  .logo h2 {
+    font-size: 22px;
+  }
+
+  .bars {
+    display: block;
+  }
+
+  .menu-btn {
+
+    margin-left: 0;
+  }
+
+
+  /* Navigation */
+  .nav-links {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+
+  /* Header Search */
+  .search-box {
+    width: 100%;
+  }
+
+  .header-search {
+    width: 100%;
+  }
+
+  .search-btn-header {
+    height: 40px;
+  }
+
+
+  /* User */
+  .authar-box {
+    width: auto;
+    gap: 10px;
+    display: none;
+  }
+
+
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    min-height: 100vh;
+    margin-top: 0px;
+  }
+
+  .sidebar-user {
+    padding: 15px;
+  }
+
+  .close-sidebar {
+    position: absolute;
+    top: 5px;
+    right: 12px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .content.shrink {
+    margin-left: 0;
+    width: 100%;
+  }
+
+
+  /* Home Search Section */
+  .page {
+    padding: 10px;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+
+  .toggle {
+    justify-content: center;
+  }
+
+
+  .city-input,
+  .area-input,
+  .max-input,
+  .min-input {
+    width: 100%;
+  }
+
+
+  .search-btn {
+    width: 100%;
+    height: 50px;
+  }
+
+
+  /* Cards */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .BuyHome-section,
+  .RentHome-section {
+    padding: 10px;
+    min-height: auto;
+  }
+
+}
+
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .logo h2 {
+    font-size: 18px;
+  }
+
+  .header {
+    padding: 10px;
+  }
+
+  .login-card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .login-card h2 {
+    font-size: 22px;
+  }
+
+  .search-btn-header {
+    padding: 5px 10px;
+  }
+
+}
