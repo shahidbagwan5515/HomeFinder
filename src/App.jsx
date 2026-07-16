@@ -15,6 +15,7 @@ import Agent from "./Pages/Agent";
 import ProfileUser from "./Pages/ProfileUser";
 import UploadProperty from "./Pages/UploadProperty";
 import ChatAgent from "./Pages/ChatAgent";
+import ScrollToTop from "./Pages/ScrollToTop";
 
 function AppContent() {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,6 +30,7 @@ function AppContent() {
 
   return (
     <>
+      <ScrollToTop />
       {!hideLayout && (
         <>
           <Header setIsOpen={setIsOpen} />
