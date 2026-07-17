@@ -15,13 +15,18 @@ import {
 import { Link } from "react-router-dom";
 import useList from "../Config/useList";
 import DetailsPro from "./DetailsPro";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 
 const ContainerCard = {
   width: "100%",
-  display: { sm: "column", lg: "flex" },
-  alignItems: "center",
+  display: "flex",
   flexWrap: "wrap",
-  gap: 3.6,
+  justifyContent: {
+    xs: "center",
+    sm: "center",
+    md: "space-between",
+  },
+  gap: 3,
 };
 
 const cardStyle = {
@@ -87,8 +92,11 @@ function PropertiesCard({ properties }) {
               {property.sqft} sqft
             </Typography>
 
-            <Typography color="primary" fontWeight="bold" mt={2} fontSize={22}>
-              Price :{property.price}
+            <Typography fontWeight="bold" mt={2} fontSize={22}>
+              Price :{" "}
+              <span style={{ color: "green", fontWeight: "bold" }}>
+                {property.price}
+              </span>
             </Typography>
 
             <Button

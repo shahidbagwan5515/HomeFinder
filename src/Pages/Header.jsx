@@ -8,6 +8,7 @@ import MenuOpenIcon from "@mui/icons-material/MenuOpen";
 import SearchIcon from "@mui/icons-material/Search";
 import { Box } from "@mui/material";
 import HomeWorkIcon from "@mui/icons-material/HomeWork";
+import HomefinderLogo from "../assets/homefinder-logo.png";
 function Header({ isOpen, setIsOpen }) {
   return (
     <header className="header">
@@ -19,9 +20,8 @@ function Header({ isOpen, setIsOpen }) {
           />
         </div>
 
-        <Box className="LogoName" component={Link} to="/home">
-          {" "}
-          <HomeWorkIcon /> HomeFinder
+        <Box component={Link} to="/home" className="LogoName">
+          <img src={HomefinderLogo} alt="HomeFinder" />
         </Box>
       </div>
 

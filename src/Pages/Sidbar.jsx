@@ -13,15 +13,21 @@ import LoginIcon from "@mui/icons-material/Login";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import PersonIcon from "@mui/icons-material/Person";
 import RealEstateAgentIcon from "@mui/icons-material/RealEstateAgent";
+import SidebarLogo from "../assets/SidebarLogo.png";
 
 function Sidbar({ isOpen, setIsOpen }) {
   return (
     <div className={`sidebar ${isOpen ? "active" : ""}`}>
       <CloseIcon className="close-sidebar" onClick={() => setIsOpen(false)} />
 
-      <div className="sidebar-top">
-        <h2>HomeFinder</h2>
-      </div>
+      <Box
+        component={Link}
+        to="/home"
+        className="sidebar-top"
+        onClick={() => setIsOpen(false)}
+      >
+        <img src={SidebarLogo} alt="SidebarLogo" />
+      </Box>
 
       <ul>
         <li>
