@@ -185,7 +185,7 @@ function DetailsPro() {
           }}
         >
           {/* Feature Cards */}
-          <Grid container spacing={{ xs: 2, sm: 3 }}>
+          <Grid container spacing={{ xs: 1, sm: 3 }}>
             {[
               {
                 icon: <Bed fontSize="large" />,
