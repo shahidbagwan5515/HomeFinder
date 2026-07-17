@@ -23,6 +23,8 @@
   justify-content: center;
   align-items: center;
   font-family: "Poppins", sans-serif;
+
+
 }
 
 .login-card {
@@ -618,6 +620,11 @@
   .login-card {
     width: 90%;
     padding: 25px;
+    background: rgba(255, 255, 255, 0.89);
+  }
+
+  .login-card input {
+    background: transparent;
   }
 
   .login-card h2 {
@@ -744,6 +751,10 @@
 /* ================= SMALL MOBILE ================= */
 
 @media (max-width:480px) {
+  .login-container {
+    background-position: center center;
+  }
+
 
   .header {
     padding: 0 10px;
