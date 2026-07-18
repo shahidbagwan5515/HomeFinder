@@ -18,7 +18,7 @@ import TwitterIcon from "@mui/icons-material/Twitter";
 import PhoneIcon from "@mui/icons-material/Phone";
 import EmailIcon from "@mui/icons-material/Email";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-
+import HomefinderLogo from "../assets/SidebarLogo.png";
 const quickLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
@@ -89,7 +89,7 @@ const Footer = () => {
         <Grid
           container
           spacing={{
-            xs: 2,
+            xs: 5,
             sm: 5,
             md: 8,
             lg: 15,
@@ -97,16 +97,40 @@ const Footer = () => {
         >
           {/* Brand */}
           <Grid item xs={12} md={4}>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <HomeIcon sx={{ fontSize: 38, color: "#38bdf8" }} />
-              <Typography variant="h4" fontWeight={700}>
-                HomeFinder
-              </Typography>
+            <Stack direction="row" alignItems="center">
+              <Box
+                component={RouterLink}
+                to="/"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  textDecoration: "none",
+                }}
+              >
+                <Box
+                  component="img"
+                  src={HomefinderLogo}
+                  alt="HomeFinder Logo"
+                  sx={{
+                    width: {
+                      xs: 240,
+                      sm: 170,
+                      md: 250,
+                      lg: 320,
+                    },
+                    height: "auto",
+                    objectFit: "contain",
+                    transition: "0.3s ease",
+                    "&:hover": {
+                      transform: "scale(1.05)",
+                    },
+                  }}
+                />
+              </Box>
             </Stack>
 
             <Typography
               sx={{
-                mt: 3,
                 color: "#cbd5e1",
                 lineHeight: 1.8,
                 maxWidth: 450,
@@ -117,7 +141,12 @@ const Footer = () => {
               hassle-free.
             </Typography>
 
-            <Stack direction="row" spacing={2} mt={3}>
+            <Stack
+              direction="row"
+              spacing={2}
+              mt={3}
+              sx={{ mt: { xs: 2 }, mb: { xs: -3 } }}
+            >
               {socialLinks.map(({ icon: Icon, href }) => (
                 <IconButton
                   key={href}
@@ -134,7 +163,12 @@ const Footer = () => {
           </Grid>
 
           {/* Quick Links */}
-          <Grid item xs={6} md={2}>
+          <Grid
+            item
+            xs={6}
+            md={2}
+            sx={{ display: { xs: "none", sm: "block" } }}
+          >
             <Typography variant="h6" fontWeight={700} mb={2}>
               Quick Links
             </Typography>
@@ -155,7 +189,12 @@ const Footer = () => {
           </Grid>
 
           {/* Services */}
-          <Grid item xs={6} md={3}>
+          <Grid
+            item
+            xs={6}
+            md={3}
+            sx={{ display: { xs: "none", sm: "block" } }}
+          >
             <Typography variant="h6" fontWeight={700} mb={2}>
               Services
             </Typography>
