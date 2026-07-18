@@ -1,15 +1,39 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import "../Css-Page/App.css";
+
 import Avatar from "@mui/material/Avatar";
 import Typography from "@mui/material/Typography";
-import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import MenuOpenIcon from "@mui/icons-material/MenuOpen";
-import SearchIcon from "@mui/icons-material/Search";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
 import { Box } from "@mui/material";
-import HomeWorkIcon from "@mui/icons-material/HomeWork";
+
+import MenuOpenIcon from "@mui/icons-material/MenuOpen";
+import LogoutIcon from "@mui/icons-material/Logout";
+import PersonIcon from "@mui/icons-material/Person";
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
+
 import HomefinderLogo from "../assets/homefinder-logo.png";
+
 function Header({ isOpen, setIsOpen }) {
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user"); // Agar login data save hai
+    handleClose();
+    window.location.href = "/";
+  };
   return (
     <header className="header">
       <div className="logo">
@@ -58,19 +82,41 @@ function Header({ isOpen, setIsOpen }) {
       </div> */}
       <div className="authar-box">
         <Box
-          component={Link}
-          to="/ProfileUser"
+          onClick={handleClick}
           sx={{
             display: "flex",
             alignItems: "center",
             gap: 1,
-            textDecoration: "none",
-            color: "inherit",
+            cursor: "pointer",
           }}
         >
           <Avatar src="/broken-image.jpg" className="avatar-icon" />
           <Typography variant="body2">Guest</Typography>
         </Box>
+
+        <Menu
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleClose}
+          PaperProps={{
+            elevation: 3,
+            sx: {
+              mt: 1,
+              borderRadius: 2,
+              minWidth: 170,
+            },
+          }}
+        >
+          <MenuItem component={Link} to="/ProfileUser" onClick={handleClose}>
+            <AccountCircleOutlinedIcon sx={{ mr: 1, color: "#1976d2" }} />
+            Profile
+          </MenuItem>
+
+          <MenuItem onClick={handleLogout}>
+            <LogoutIcon sx={{ mr: 1, color: "red" }} />
+            Logout
+          </MenuItem>
+        </Menu>
       </div>
     </header>
   );

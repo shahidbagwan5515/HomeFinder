@@ -36,10 +36,22 @@ const services = [
 ];
 
 const socialLinks = [
-  { icon: FacebookIcon, href: "#" },
-  { icon: InstagramIcon, href: "#" },
-  { icon: LinkedInIcon, href: "#" },
-  { icon: TwitterIcon, href: "#" },
+  {
+    icon: FacebookIcon,
+    href: "https://www.facebook.com/shahid.bagwan.16547008",
+  },
+  {
+    icon: InstagramIcon,
+    href: "https://www.instagram.com/itz____shahid___143",
+  },
+  {
+    icon: LinkedInIcon,
+    href: "https://www.linkedin.com/in/shahid-bagwan-25a94a409",
+  },
+  {
+    icon: TwitterIcon,
+    href: "https://twitter.com/your_twitter_username",
+  },
 ];
 
 const linkStyle = {
